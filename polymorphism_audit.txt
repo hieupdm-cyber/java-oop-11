@@ -1,0 +1,7 @@
+Trong code ban đầu, lỗi xảy ra do sử dụng Overloading để phân biệt các loại đơn hàng. Java sử dụng Static Binding và xác định phương thức dựa trên kiểu tham chiếu tại Compile-time, không dựa vào kiểu đối tượng thực tế.
+
+Khi khai báo `Order o2 = new ExpressOrder("EXP_02")`, Compiler chỉ nhìn thấy kiểu tham chiếu là `Order`, nên gọi `calculate(Order o)` và trả về 15000.
+
+Để khắc phục, em chuyển `calculateFee()` vào class `Order` và sử dụng Overriding tại các class con. Khi chạy, JVM sử dụng Dynamic Binding để gọi đúng phương thức theo đối tượng thực tế.
+
+Ngoài ra, em sử dụng Overloading cho `addVoucher()` với hai danh sách tham số khác nhau, giúp linh hoạt cách nhập voucher.
